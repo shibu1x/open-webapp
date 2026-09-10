@@ -2,8 +2,9 @@
 import { computed, ref } from 'vue'
 import TsvToMarkdown from '@/components/TsvToMarkdown.vue'
 import KanjiZoom from '@/components/KanjiZoom.vue'
+import DateCalc from '@/components/DateCalc.vue'
 
-type View = 'tsv' | 'kanji'
+type View = 'tsv' | 'kanji' | 'date'
 
 const tabs: { id: View; title: string; subtitle: string }[] = [
   {
@@ -15,6 +16,11 @@ const tabs: { id: View; title: string; subtitle: string }[] = [
     id: 'kanji',
     title: 'Kanji Zoom',
     subtitle: 'Enlarge kanji character by character for a closer look.',
+  },
+  {
+    id: 'date',
+    title: 'Date Calc',
+    subtitle: 'Days between two dates, or a date shifted by a number of days.',
   },
 ]
 
@@ -45,6 +51,7 @@ const current = computed(() => tabs.find((t) => t.id === view.value)!)
     <main>
       <TsvToMarkdown v-if="view === 'tsv'" />
       <KanjiZoom v-else-if="view === 'kanji'" />
+      <DateCalc v-else-if="view === 'date'" />
     </main>
 
     <footer>

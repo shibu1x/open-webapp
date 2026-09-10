@@ -1,9 +1,10 @@
 # TSV → Markdown Table
 
-A Vue app with two screens (tab switcher in the header):
+A Vue app with three screens (tab switcher in the header):
 
 1. **TSV → Markdown Table** — convert tab-separated text (e.g. a copy from Excel / Google Sheets) into Markdown table syntax.
 2. **Kanji Zoom** — enlarge text character by character; adjustable size, "kanji only" filter, and a fullscreen view with arrow-key / click navigation.
+3. **Date Calc** — days between two dates, or a date shifted forward/backward by a number of days.
 
 Vite + Vue 3 + TypeScript, `<script setup>` + Composition API.
 
@@ -26,7 +27,11 @@ Vite + Vue 3 + TypeScript, `<script setup>` + Composition API.
 - Size slider (3–24rem) and a "kanji only" filter (CJK ideographs)
 - Click a character for a fullscreen view; navigate with ← / → (or ↑ / ↓), close with Esc / click
 
-## Development
+### Date Calc
+
+- **Days between two dates** — pick a From and a To date; shows the whole-day count (`To − From`, negative when To is earlier)
+- **Add days to a date** — pick a date and a whole number of days (negative to go back); shows the resulting date and its weekday
+- All math is done in UTC, so it is unaffected by the local time zone or DST
 
 ```sh
 cd app
@@ -55,8 +60,10 @@ app/src/
 ├── assets/main.css                 theme variables (light / dark)
 ├── components/TsvToMarkdown.vue     TSV screen: input / options / output UI
 ├── components/KanjiZoom.vue         Kanji Zoom screen: grid + fullscreen view
+├── components/DateCalc.vue          Date Calc screen: diff + add-days UI
 ├── composables/tsvToMarkdown.ts     conversion logic (pure, UI-independent)
-└── composables/kanjiZoom.ts         char split / kanji test (pure, UI-independent)
+├── composables/kanjiZoom.ts         char split / kanji test (pure, UI-independent)
+└── composables/dateCalc.ts          date parse / diff / add-days (pure, UI-independent)
 ```
 
 Each screen's core logic lives in a `composables/*.ts` file with no UI dependency, so it is easy to unit-test or reuse elsewhere.
