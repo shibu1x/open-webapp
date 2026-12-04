@@ -53,3 +53,19 @@ export function weekday(date: string): string | null {
   if (ts === null) return null
   return WEEKDAYS[new Date(ts).getUTCDay()]
 }
+
+const MINUTES_PER_DAY = 1_440
+
+/** Add hours and minutes to a `HH:mm` string, wrapping around midnight. Returns `HH:mm`, or null on invalid input. */
+export function addTime(time: string, hours: number, minutes: number): string | null {
+  const m = /^\s*(\d{2}):(\d{2})\s*$/.exec(time)
+  if (!m || !Number.isFinite(hours) || !Number.isFinite(minutes)) return null
+  const h = Number(m[1])
+  const min = Number(m[2])
+  if (h > 23 || min > 59) return null
+  const total = h * 60 + min + Math.trunc(hours) * 60 + Math.trunc(minutes)
+  const wrapped = ((total % MINUTES_PER_DAY) + MINUTES_PER_DAY) % MINUTES_PER_DAY
+  const hh = String(Math.floor(wrapped / 60)).padStart(2, '0')
+  const mm = String(wrapped % 60).padStart(2, '0')
+  return `${hh}:${mm}`
+}

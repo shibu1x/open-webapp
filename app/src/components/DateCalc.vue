@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { addDays, daysBetween, weekday } from '@/composables/dateCalc'
+import { addDays, addTime, daysBetween, weekday } from '@/composables/dateCalc'
 
 function today(): string {
   const d = new Date()
@@ -20,6 +20,16 @@ const baseDate = ref(today())
 const offset = ref(7)
 const result = computed(() => addDays(baseDate.value, offset.value))
 const resultWeekday = computed(() => (result.value ? weekday(result.value) : null))
+
+// A time of day plus hours and minutes.
+function nowLocal(): string {
+  const d = new Date()
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`
+}
+const baseTime = ref(nowLocal())
+const addHours = ref(0)
+const addMinutes = ref(30)
+const timeResult = computed(() => addTime(baseTime.value, addHours.value, addMinutes.value))
 </script>
 
 <template>
@@ -60,6 +70,28 @@ const resultWeekday = computed(() => (result.value ? weekday(result.value) : nul
         <span class="meta">({{ resultWeekday }})</span>
       </p>
       <p v-else class="result invalid">Enter a valid date and a whole number of days.</p>
+    </div>
+
+    <div class="card">
+      <h2>Add time to a time</h2>
+      <div class="fields">
+        <label>
+          Time
+          <input v-model="baseTime" type="time" />
+        </label>
+        <label>
+          Hours
+          <input v-model.number="addHours" type="number" step="1" />
+        </label>
+        <label>
+          Minutes
+          <input v-model.number="addMinutes" type="number" step="1" />
+        </label>
+      </div>
+      <p v-if="timeResult !== null" class="result">
+        <strong>{{ timeResult }}</strong>
+      </p>
+      <p v-else class="result invalid">Enter a valid time and whole numbers of hours and minutes.</p>
     </div>
   </section>
 </template>
